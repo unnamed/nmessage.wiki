@@ -1,2 +1,0 @@
-- Handlers
-- - [Linguist](wiki/linguist)
