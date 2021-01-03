@@ -56,6 +56,9 @@ Set the `Messenger` for a specific type while constructing `MessageHandler`
 MessageHandler handler = MessageHandler.create(
     repository,
     wiring -> {
+      // set the modes
+      wiring.withModes(EnumModes.class);
+      // set the messenger
       wiring.specify(User.class)
             .setMessenger(new UserMessenger())
             // it's a fluent API, you can also set the linguist here
