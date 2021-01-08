@@ -1,6 +1,6 @@
 # The Placeholder Provider
 It's responsible of getting a value using a specific 'variable' in messages
-For example, if we set '{receiver_name}' in a message, we can replace it with the receiver name using a `PlaceholderProvider`.
+For example, if we set `{receiver_name}` in a message, we can replace it with the receiver name using a `PlaceholderProvider`.
 
 In that variable, the parts are identifier (`receiver`) and the parameters (`name`), they are delimited by `_`
 And we resolve that implementing a `PlaceholderProvider`
