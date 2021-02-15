@@ -24,21 +24,21 @@ public class UserLinguist implements Linguist<User> {
 
 ### Configuring
 ```java
-MessageHandler handler = MessageHandler.create(
-    repository,
-    wiring -> {
+MessageHandler handler = MessageHandler.of(
+    source,
+    config -> {
 
       // using setLinguist(Linguist)
-      wiring.specify(User.class)
+      config.specify(User.class)
             .setLinguist(new UserLinguist());
 
       // you can specify multiple linguist for
       // specific entity types
-      wiring.specify(SomeOtherEntity.class)
+      config.specify(SomeOtherEntity.class)
             .setLinguist(new SomeOtherEntityLinguist());
 
       // you can also use lambda method references for this
-      wiring.specify(ExampleUsingLambdaEntity.class)
+      config.specify(ExampleUsingLambdaEntity.class)
             .setLinguist(ExampleUsingLambdaEntity::getLanguage);
     }
 );
