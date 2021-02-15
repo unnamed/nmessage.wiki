@@ -44,10 +44,10 @@ Null indicates that an invalid parameter was provided and the placeholder isn't 
 
 ### Registration
 ```java
-MessageHandler handler = MessageHandler.create(
-    repository,
-    wiring -> {
-      wiring.specify(User.class)
+MessageHandler handler = MessageHandler.of(
+    source,
+    config -> {
+      config.specify(User.class)
             .addProvider("user", new UserPlaceholderProvider())
             .addProvider("idk", new SomeOtherProvider());
     }
