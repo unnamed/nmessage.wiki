@@ -1,4 +1,4 @@
-# The Messenger
+# The MessageSender
 Sends messages according to mode to a specific entity
 
 ### Definition
