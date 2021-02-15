@@ -23,7 +23,7 @@ String message = messageHandler.replacing(entity, messagePath, /* var-args */ re
 ```
 Same as above, but replaces literal strings specified in code. Where `replacementPack` is a var-args array of `Object`. It's a pair array of `String` and `Object`. I mean, you must add a `String` and then an `Object`, and so on. Elements in even indexes are replaced by the elements in odd indexes in the message. It's util for just-in-time replacements that aren't necessary entities.
 
-See this example in a 'command' using a command manager with parametric commands support
+See this example in a 'command' using a command manager with parametric commands support (like [CommandFlow](https://github.com/unnamed/CommandFlow/))
 
 ```java
 // command: setmoney <money>
@@ -38,18 +38,5 @@ void setMoney(@Sender User user, int money) {
 }
 ```
 
-#### MessageHandler#formatting
-```java
-String message = messageHandler.formatting(entity, messagePath, /* varargs */ args);
-```
-Same as above, but the last parameter is the ordered argument array, used to format the message using `String#format(String, Object[])`
-
-For example:
-```java
-String message = messageHandler.formatting(user, "message.welcome", user.getBalance(), user.getTopIndex()); 
-```
-Where `message.welcome` is `Hello {{player_name}}, you have %s coins and you are in the #%s order`
-(using the `String#format` format `(%s, %d, etc...)`)
-
 ### Sending messages
-Sending has a similar definition. They have the prefix `send` and then `formatting` or `replacing` but they accept a `Mode`
+Sending has a similar definition. They have the prefix `send` and then `replacing` (or not, if no replacements are required), they also accept a string `mode` when the method name ends with `in`. For example: `messageHandler.sendIn(target, "message.path", "title-mode");`
